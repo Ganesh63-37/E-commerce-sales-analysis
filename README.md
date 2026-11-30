@@ -72,14 +72,93 @@ ________________________________________
 SQL Analysis
 
 The cleaned data was loaded into MySQL (ecommerce_project.orders). Queries in sql/queries.sql cover:
-•	Total revenue, orders and average order value
-•	Revenue by category and top cities
-•	Monthly revenue trend
-•	Cancellation and return rate by category
-•	Payment method share
-•	Repeat customer count
-•	Top 3 products per category (window function RANK() OVER (PARTITION BY ...))
-Revenue is calculated excluding Cancelled and Returned orders.
+## SQL Analysis Results
+
+Database: MySQL · Table: `orders` · 49,250 rows after cleaning (750 duplicates removed from 50,000).
+Revenue figures exclude Cancelled and Returned orders. All queries are in [`sql/queries.sql`](sql/queries.sql).
+
+### 1. Overall business summary
+| Total Revenue | Valid Orders | Avg Order Value |
+|---|---|---|
+| ₹20,81,26,803 (₹20.8 Cr) | 42,914 | ₹4,850 |
+
+### 2. Revenue by category
+| Category | Revenue (₹) |
+|---|---|
+| Electronics | 9,64,76,559 |
+| Home & Kitchen | 4,40,85,946 |
+| Fashion | 3,80,97,627 |
+| Sports | 1,72,14,074 |
+| Beauty | 92,09,698 |
+| Books & Stationery | 30,42,900 |
+
+### 3. Top 5 cities by revenue
+| City | Revenue (₹) |
+|---|---|
+| Mumbai | 2,77,26,330 |
+| Pune | 2,64,19,913 |
+| Delhi | 2,47,71,474 |
+| Bengaluru | 2,35,47,804 |
+| Hyderabad | 1,72,47,127 |
+
+### 4. Monthly revenue trend
+| Month | 2024 (₹) | 2025 (₹) |
+|---|---|---|
+| Jan | 67,90,978 | 73,74,590 |
+| Feb | 61,64,626 | 75,34,470 |
+| Mar | 63,67,059 | 85,53,753 |
+| Apr | 65,65,619 | 79,95,248 |
+| May | 70,09,619 | 93,82,275 |
+| Jun | 67,78,507 | 79,88,629 |
+| Jul | 73,15,453 | 81,28,366 |
+| Aug | 68,00,429 | 91,28,985 |
+| Sep | 69,85,826 | 84,42,154 |
+| Oct | 1,18,99,813 | 1,41,80,872 |
+| Nov | 1,18,87,677 | 1,40,36,368 |
+| Dec | 98,73,548 | 1,09,41,939 |
+
+### 5. Cancellation + return rate by category
+| Category | Loss Rate |
+|---|---|
+| Home & Kitchen | 13.2% |
+| Electronics | 13.1% |
+| Fashion | 12.9% |
+| Beauty | 12.9% |
+| Books & Stationery | 12.5% |
+| Sports | 12.0% |
+
+### 6. Payment method share
+| Payment Method | Orders | Share |
+|---|---|---|
+| UPI | 19,651 | 39.9% |
+| Credit Card | 8,845 | 18.0% |
+| Cash on Delivery | 8,251 | 16.8% |
+| Debit Card | 7,187 | 14.6% |
+| Net Banking | 4,832 | 9.8% |
+| Unknown (missing in raw data) | 484 | 1.0% |
+
+### 7. Repeat customers
+**11,028** customers placed more than one order.
+
+### 8. Top 3 products in each category
+| Category | #1 | #2 | #3 |
+|---|---|---|---|
+| Electronics | Smartphone (₹8.28 Cr) | Bluetooth Speaker (₹53.0 L) | Smartwatch (₹37.1 L) |
+| Home & Kitchen | Air Fryer (₹2.12 Cr) | Cookware Set (₹1.14 Cr) | Mixer Grinder (₹75.8 L) |
+| Fashion | Sneakers (₹1.34 Cr) | Jeans (₹86.9 L) | Kurta (₹75.6 L) |
+| Sports | Dumbbell Set (₹72.1 L) | Badminton Racket (₹30.8 L) | Yoga Mat (₹24.8 L) |
+| Beauty | Hair Dryer (₹39.2 L) | Perfume (₹34.2 L) | Lipstick (₹6.9 L) |
+| Books & Stationery | Study Guide (₹12.4 L) | Novel (₹6.9 L) | Notebook Pack (₹5.1 L) |
+
+## Key Insights
+
+1. **Electronics drives the business**, contributing about 46% of revenue, and Smartphones alone make up about 40% of total revenue.
+2. **Festive season spike:** October and November are the two strongest months in both years. In 2025, they brought in about 25% of the year's revenue.
+3. **Year-over-year growth:** revenue grew from about ₹9.44 Cr in 2024 to ₹11.37 Cr in 2025, an increase of about 20%.
+4. **Top markets:** Mumbai, Pune, Delhi and Bengaluru are the top four cities, and each brings in over ₹2.3 Cr.
+5. **Digital payments dominate:** UPI is used for about 40% of orders, while Cash on Delivery is still about 17%.
+6. **About 13% of orders are cancelled or returned**, and the rate is fairly even across categories (12.0% to 13.2%). Home & Kitchen is the highest.
+7. **Customer loyalty:** most customers (11,028) have ordered more than once, so repeat business is strong.
 ________________________________________
 Key DAX measures
 
