@@ -6,6 +6,7 @@ An end-to-end data analysis project on 50,000 e-commerce orders (2024–2025). I
 Note: The dataset is synthetic (generated for practice) and deliberately messy to simulate real-world data problems. It does not belong to any real company.
 ________________________________________
  Project Objective
+ 
 Help a fictional online retailer answer:
 1.	How much revenue are we making, and how is it trending?
 2.	Which categories, products and cities drive sales?
@@ -14,6 +15,7 @@ Help a fictional online retailer answer:
 5.	Which payment methods do customers prefer?
 ________________________________________
  Tools Used
+ 
 Tool	Purpose
 Python (pandas, numpy, matplotlib)	Data cleaning, feature engineering, EDA
 MySQL	Business queries (aggregations, subqueries, window functions)
@@ -31,6 +33,7 @@ ________________________________________
 └── README.md
 ________________________________________
  Dataset Description
+ 
 Raw data: 50,000 rows × 15 columns
 Column	Description
 order_id	Unique order number
@@ -67,6 +70,7 @@ Missing gender / payment method	Filled with "Unknown"
 Missing ratings (~30%)	Left blank on purpose. No rating means the customer did not rate
 ________________________________________
 SQL Analysis
+
 The cleaned data was loaded into MySQL (ecommerce_project.orders). Queries in sql/queries.sql cover:
 •	Total revenue, orders and average order value
 •	Revenue by category and top cities
@@ -78,6 +82,7 @@ The cleaned data was loaded into MySQL (ecommerce_project.orders). Queries in sq
 Revenue is calculated excluding Cancelled and Returned orders.
 ________________________________________
 Key DAX measures
+
 Total Revenue = CALCULATE(SUM(orders[net_sales]),
                   orders[order_status] <> "Cancelled", orders[order_status] <> "Returned")
 Total Orders = COUNTROWS(orders)
@@ -89,6 +94,7 @@ Avg Rating = AVERAGE(orders[customer_rating])
 Dashboard features: KPI cards, monthly revenue trend, category and city breakdowns, payment mix, age-group analysis, and slicers for Year, Category, State and Order Status.
 ________________________________________
  Key Metrics
+ 
 KPI	Value
 Total Revenue (net of discounts, excl. cancelled/returned)	₹20.81 crore (₹208.1 million)
 Total Orders	49,250
@@ -98,6 +104,7 @@ Cancellation + Return Rate	12.9% (6.0% cancelled, 6.8% returned)
 Average Customer Rating	3.95 / 5
 ________________________________________
  Key Insights
+ 
 1.	Electronics drives almost half of revenue. It contributes 46.4% of sales, followed by Home & Kitchen (21.2%) and Fashion (18.3%). Books & Stationery is only 1.5%.
 2.	One product dominates. Smartphone alone brings in about ₹8.28 crore, roughly 40% of total revenue. The business is heavily dependent on a single product line.
 3.	Revenue grew 20% year over year. 2025 revenue (₹11.37 crore) was 20.4% higher than 2024 (₹9.44 crore).
@@ -107,8 +114,10 @@ ________________________________________
 7.	UPI is the most preferred payment method (39.9% of orders), followed by Credit Card (18.0%) and Cash on Delivery (16.8%).
 8.	About 1 in 8 orders is lost to cancellation or return (12.9%). The rate is similar across all categories (12.0%–13.2%), so the cause is likely operational rather than category-specific.
 9.	Customers come back. Over 93% of customers placed more than one order, averaging 4.2 orders each.
-10.	Heavy discounts are rare. About 61% of completed orders carried a discount of 10% or less, and only 5% were at 30%.________________________________________
+10.	Heavy discounts are rare. About 61% of completed orders carried a discount of 10% or less, and only 5% were at 30%.
+	________________________________________
  Recommendations
+ 
 •	Reduce dependence on smartphones by promoting Home & Kitchen and Fashion, which are already the second and third largest categories.
 •	Plan inventory and ad spend ahead of October–November, as these two months bring a quarter of yearly revenue.
 •	Investigate the 12.9% cancellation/return rate (delivery delays, product quality, COD refusals), since the rate is similar everywhere and a fix could recover meaningful revenue.
@@ -116,4 +125,5 @@ ________________________________________
 •	Test whether deep discounts are needed. Most orders convert at low discount levels.
 ________________________________________
 Limitations
+
 •	The data is synthetic, so patterns reflect how it was generated, not a real market.
